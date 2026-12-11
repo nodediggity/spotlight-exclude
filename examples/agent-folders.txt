@@ -1,0 +1,16 @@
+# Folders that coding agents churn. Use with:
+#   spotlight-exclude add --skip-missing - < examples/agent-folders.txt
+# or, to exclude folders before the tools ever create them:
+#   spotlight-exclude add --create - < examples/agent-folders.txt
+
+~/Library/Caches
+~/Library/pnpm
+~/Library/Application Support/Claude
+~/Library/Application Support/Codex
+~/Library/Application Support/Cursor
+~/Library/Application Support/Antigravity
+~/.claude
+~/.codex
+~/.cursor
+~/.gemini
+~/.grok
