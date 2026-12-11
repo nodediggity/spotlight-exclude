@@ -6,11 +6,30 @@ on:
   pull_request:
 
 jobs:
-  test:
-    runs-on: macos-latest
+  smoke:
+    name: smoke (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # GitHub has no macOS 27 runner yet. Add macos-27 when it ships.
+        os: [macos-15, macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Versions
+        run: sw_vers && uname -m && swift --version
       - name: Build
         run: make build
       - name: Smoke tests
         run: make test
+
+  # The single check that branch protection requires. It passes only when
+  # every smoke job passes, so the matrix can change without touching the
+  # protection rules.
+  test:
+    needs: smoke
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All smoke jobs passed
+        run: test "${{ needs.smoke.result }}" = success
