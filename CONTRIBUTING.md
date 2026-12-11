@@ -11,7 +11,7 @@ make build   # compiles to .build/spotlight-exclude
 make test    # runs tests/smoke.sh against it
 ```
 
-CI runs the same two commands on `macos-latest` for every pull request.
+CI runs the same two commands for every pull request on macOS 15, 26 and 27 (Apple silicon) and macOS 26 (Intel). If you're on a version CI doesn't cover, mention in your PR that you ran `make test` there.
 
 ### Don't touch the real list in tests
 
