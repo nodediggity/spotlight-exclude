@@ -23,8 +23,10 @@ This installs to `~/.local/bin`. If that folder isn't on your `PATH`, `make inst
 
 ## Requirements
 
-- macOS, tested on macOS 27
+- macOS 15 or later, on Apple silicon or Intel
 - Xcode Command Line Tools (`xcode-select --install`)
+
+CI tests every change on macOS 15, 26 and 27.
 
 `spotlight-exclude` relies on private macOS functions that could change in a future release. See [How it works](docs/how-it-works.md).
 
