@@ -30,7 +30,7 @@ rmdir /tmp/se-test
 ## Making changes
 
 - Match the style of the code around your change.
-- Options, commands and exit codes are documented in two places: the `Text.help` string and the README. Keep them in sync.
+- Options, commands and exit codes are documented in two places: the `Text.help` string and [docs/usage.md](docs/usage.md). Keep them in sync.
 - Add a smoke test for new behaviour when it can be tested without changing the real list.
 - Bump `Text.version` only when cutting a release.
 
