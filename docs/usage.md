@@ -74,6 +74,22 @@ spotlight-exclude add --skip-missing - < examples/agent-folders.txt
 spotlight-exclude add --create - < examples/agent-folders.txt
 ```
 
+### Time Machine
+
+`spotlight-exclude` only changes Spotlight. Time Machine keeps its own list, which macOS manages with `tmutil`. Model weights can be downloaded again, so they are good candidates:
+
+```sh
+for d in ~/.cache/huggingface ~/.ollama/models ~/.lmstudio/models; do
+    if [ -d "$d" ]; then tmutil addexclusion "$d"; fi
+done
+```
+
+Models you fine-tuned or created yourself can't be downloaded again. If you keep any in these folders, leave that folder in your backups or save a copy elsewhere first.
+
+Check a folder with `tmutil isexcluded PATH` and undo with `tmutil removeexclusion PATH`.
+
+Think twice before doing this to agent folders such as `~/.claude` or `~/.codex`. They hold settings and session history as well as caches, and an excluded folder can't be restored from a backup. Leaving them out of Spotlight doesn't affect backups.
+
 ## Exit status
 
 | Code | Meaning |
