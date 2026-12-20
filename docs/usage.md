@@ -62,9 +62,9 @@ spotlight-exclude list > exclusions.txt
 spotlight-exclude add --skip-missing - < exclusions.txt
 ```
 
-### Coding agent folders
+### Coding agent and local model folders
 
-[`examples/agent-folders.txt`](../examples/agent-folders.txt) lists the cache and state folders that common coding agents and package managers rewrite constantly. Copy it and edit it to suit your setup.
+[`examples/agent-folders.txt`](../examples/agent-folders.txt) lists the cache and state folders that common coding agents and package managers rewrite constantly, plus the default model folders for Hugging Face, Ollama and LM Studio. Copy it and edit it to suit your setup.
 
 ```sh
 # Exclude the folders that exist

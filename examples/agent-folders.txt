@@ -1,4 +1,4 @@
-# Folders that coding agents churn. Use with:
+# Folders that coding agents churn and local models fill. Use with:
 #   spotlight-exclude add --skip-missing - < examples/agent-folders.txt
 # or, to exclude folders before the tools ever create them:
 #   spotlight-exclude add --create - < examples/agent-folders.txt
@@ -14,3 +14,10 @@
 ~/.cursor
 ~/.gemini
 ~/.grok
+
+# Local model weights, at each tool's default location. If you moved them
+# (HF_HOME, OLLAMA_MODELS, LM Studio's settings), change the path here.
+# MLX tools that download from Hugging Face use its cache.
+~/.cache/huggingface
+~/.ollama/models
+~/.lmstudio/models
